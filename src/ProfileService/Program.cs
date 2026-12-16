@@ -149,8 +149,7 @@ auth.MapPost("/login", async (LoginRequest req, Db db) =>
 
     var ok = PasswordHasher.Verify(req.Password, row?.PasswordHash ?? dummyHash);
     if (row is null || !ok)
-        return Results.Json(new { error = "Invalid username or password." },
-            statusCode: StatusCodes.Status401Unauthorized);
+        return Results.Json(new { error = "Invalid username or password." }, statusCode: StatusCodes.Status401Unauthorized);
 
     return Results.Ok(new { token = CreateToken(row), expiresInMinutes = expiryMinutes });
 });
