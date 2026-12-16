@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.git/
+.gitignore
+.env
+docs/
+sql/
+tests/
+README.md

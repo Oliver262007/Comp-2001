@@ -1,0 +1,41 @@
+digraph UC {
+  rankdir=LR; nodesep=0.35; ranksep=1.3; compound=true;
+  graph [fontname="Helvetica", labelloc=t, label="Use case diagram - ProfileService", fontsize=18, pad=0.4];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9];
+
+  Visitor [shape=box, style="rounded", label="«actor»\nVisitor\n(not signed in)"];
+  Member  [shape=box, style="rounded", label="«actor»\nMember"];
+  Admin   [shape=box, style="rounded", label="«actor»\nAdministrator"];
+  TrailApp [shape=box, style="rounded", label="«system actor»\nTrail Application\n(other services)"];
+
+  subgraph cluster_sys {
+    label="ProfileService"; style=rounded; fontname="Helvetica"; fontsize=13;
+    node [shape=ellipse];
+    Register   [label="Register"];
+    Login      [label="Log in"];
+    ViewOwn    [label="View own profile"];
+    UpdateOwn  [label="Update own profile"];
+    ManageAct  [label="Manage preferred\nactivities"];
+    ListAct    [label="List activities"];
+    DeleteOwn  [label="Delete own account"];
+    ViewAll    [label="View all profiles"];
+    ChangeRole [label="Change a member's role"];
+    DeleteAny  [label="Delete any profile"];
+    Audit      [label="Record audit entry\n(automatic, by trigger)"];
+  }
+
+  Visitor -> Register;
+  Visitor -> Login;
+  Member -> ViewOwn; Member -> UpdateOwn; Member -> ManageAct; Member -> ListAct; Member -> DeleteOwn;
+  Admin -> ViewAll; Admin -> ChangeRole; Admin -> DeleteAny;
+  Admin -> Member [arrowhead=empty, label="is a", constraint=false];
+  TrailApp -> ViewOwn [label="reads profiles", style=dashed];
+
+  Register -> Audit   [style=dashed, label="«include»"];
+  UpdateOwn -> Audit  [style=dashed, label="«include»"];
+  DeleteOwn -> Audit  [style=dashed, label="«include»"];
+  ChangeRole -> Audit [style=dashed, label="«include»"];
+  DeleteAny -> Audit  [style=dashed, label="«include»"];
+  ViewOwn -> Login    [style=dashed, label="«include»"];
+}

@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# Secrets - never commit these
+.env
+appsettings.Development.json
+appsettings.Production.json
+*.user
+
+# Editor / OS
+.vs/
+.vscode/
+.DS_Store

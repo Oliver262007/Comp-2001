@@ -1,0 +1,59 @@
+digraph ERD {
+  rankdir=LR; splines=ortho; forcelabels=true; nodesep=0.6; ranksep=1.1;
+  graph [fontname="Helvetica", labelloc=t, label="Logical ERD - ProfileService (schema CW2)", fontsize=18, pad=0.4];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, dir=both];
+
+  Roles [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#2f5d8a"><FONT COLOR="white"><B>Roles</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> RoleID</TD></TR>
+      <TR><TD ALIGN="LEFT">RoleName (unique)</TD></TR>
+    </TABLE>>];
+
+  Users [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#2f5d8a"><FONT COLOR="white"><B>Users</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> UserID</TD></TR>
+      <TR><TD ALIGN="LEFT">Username (unique)</TD></TR>
+      <TR><TD ALIGN="LEFT">Email (unique, optional)</TD></TR>
+      <TR><TD ALIGN="LEFT">PasswordHash</TD></TR>
+      <TR><TD ALIGN="LEFT">FirstName (optional)</TD></TR>
+      <TR><TD ALIGN="LEFT">LastName (optional)</TD></TR>
+      <TR><TD ALIGN="LEFT">Location (optional)</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> RoleID</TD></TR>
+      <TR><TD ALIGN="LEFT">CreatedAt</TD></TR>
+      <TR><TD ALIGN="LEFT">UpdatedAt</TD></TR>
+    </TABLE>>];
+
+  UserActivities [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#2f5d8a"><FONT COLOR="white"><B>UserActivities</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> UserID</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> ActivityID</TD></TR>
+      <TR><TD ALIGN="LEFT">AddedAt</TD></TR>
+    </TABLE>>];
+
+  Activities [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#2f5d8a"><FONT COLOR="white"><B>Activities</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> ActivityID</TD></TR>
+      <TR><TD ALIGN="LEFT">ActivityName (unique)</TD></TR>
+    </TABLE>>];
+
+  UserLog [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" STYLE="dashed">
+      <TR><TD BGCOLOR="#7a7a7a"><FONT COLOR="white"><B>UserLog</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> LogID</TD></TR>
+      <TR><TD ALIGN="LEFT">UserID (copy, not an FK)</TD></TR>
+      <TR><TD ALIGN="LEFT">Username</TD></TR>
+      <TR><TD ALIGN="LEFT">RoleName</TD></TR>
+      <TR><TD ALIGN="LEFT">Action (INSERT/UPDATE/DELETE)</TD></TR>
+      <TR><TD ALIGN="LEFT">LoggedAt</TD></TR>
+    </TABLE>>];
+
+  Roles -> Users           [arrowtail=crowodot, arrowhead=teetee, label=" has "];
+  Users -> UserActivities  [arrowtail=teetee, arrowhead=crowodot, label=" prefers "];
+  Activities -> UserActivities [arrowtail=crowodot, arrowhead=teetee, label=" chosen in "];
+  Users -> UserLog [style=dashed, arrowtail=none, arrowhead=normal, dir=forward, label=" triggers write "];
+}
